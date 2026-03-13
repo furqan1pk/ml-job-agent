@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+output/
+*.xlsx
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

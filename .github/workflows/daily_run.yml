@@ -1,0 +1,26 @@
+name: Daily ML Job Search
+
+on:
+  schedule:
+    - cron: '0 13 * * 1-5'  # 8 AM ET, weekdays
+  workflow_dispatch:
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Run agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APIFY_API_TOKEN:   ${{ secrets.APIFY_API_TOKEN }}
+        run: python src/agent.py --output-dir output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-jobs-${{ github.run_id }}
+          path: output/*.xlsx
+          retention-days: 7
